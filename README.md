@@ -35,6 +35,8 @@ Interface sombre et violette, boutons en verre liquide, et une progression par n
   et sauvegarde automatique de la progression pour la retrouver sur tous ses appareils. Voir la mise en ligne ci-dessous.
 - **Défis de la semaine** : 3 défis chaque lundi, calés sur ton programme (répétitions d'une famille, secondes de gainage
   ou d'ATR, séries réussies, semaine complète, les 5 familles). +100 XP par défi, +150 XP si les 3 sont relevés, 4 badges.
+- **Rappels de séance** (notifications) : jours et heure au choix, messages selon ta progression
+  (« Ta série est en jeu ! »), pas de rappel si la séance du jour est faite. Envoi toutes les heures par GitHub Actions.
 - **Accessibilité** : texte plus grand, contraste renforcé, animations réduites, lecture à voix haute du coach et des consignes,
   navigation complète au clavier (Échap ferme les fenêtres), libellés pour les lecteurs d'écran.
 - Sauvegarde automatique sur l'appareil, export / import de la progression.
@@ -66,6 +68,8 @@ css/styles.css        thème sombre, verre liquide, animations
 js/data.js            exercices, parcours, séances, badges
 js/config.js          adresse et clé publique du projet Supabase (vide = sans comptes)
 js/cloud.js           comptes par e-mail et sauvegarde en ligne
+js/push.js            rappels de séance (notifications)
+scripts/rappels.mjs   envoi des rappels (lancé chaque heure par GitHub Actions)
 js/vendor/            bibliothèque Supabase (licence MIT)
 js/mascot.js          mascotte coach : sprite, expressions, bulles
 js/tutos.js           fiches et animations des 55 exercices
