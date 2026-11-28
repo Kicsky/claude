@@ -131,6 +131,15 @@
     delete out.profile.bar;
     if (!D.GOALS[out.profile.goal]) out.profile.goal = 'muscle';
     if (!D.WEEK_PLANS[out.profile.days]) out.profile.days = 3;
+    // Exercices renommés : la progression passe sur le remplaçant.
+    var RENAMED = { 'rowing-serviette': 'tirage-sol', 'rowing-serviette-uni': 'back-widow' };
+    Object.keys(RENAMED).forEach(function (o) {
+      var n = RENAMED[o];
+      if (s.prog) Object.keys(s.prog).forEach(function (f) { if (s.prog[f] === o) s.prog[f] = n; });
+      [s.targets, s.prs].forEach(function (m) { if (m && m[o] != null) { if (m[n] == null) m[n] = m[o]; delete m[o]; } });
+      (s.history || []).forEach(function (h) { (h.ex || []).forEach(function (x) { if (x.id === o) x.id = n; }); });
+      (s.unlocks || []).forEach(function (u) { if (u.id === o) u.id = n; });
+    });
     out.prog = Object.assign(blankState().prog, s.prog || {});
     Object.keys(out.prog).forEach(function (f) { if (!EXM[out.prog[f]]) out.prog[f] = blankState().prog[f]; });
     out.targets = s.targets || {};
@@ -1204,7 +1213,7 @@
     s.prog.core = ['planche', 'genoux-sol', 'hollow', 'jambes-sol'][pi];
     s.prog.pull = OB.equip.bar
       ? { '0': 'rowing-australien', '1': 'chin-ups', '2': 'tractions', '3': 'tractions-archer' }[OB.pull]
-      : ['superman', 'rowing-serviette', 'rowing-australien', 'rowing-pieds'][pi];
+      : ['superman', 'tirage-sol', 'rowing-australien', 'rowing-pieds'][pi];
     s.prog.atr = { never: 'pompes-pike', wall: 'atr-mur', free: 'atr-libre' }[OB.atr];
     // Fige le point de départ sur un exercice réellement disponible.
     D.FAMILIES.forEach(function (f) { s.prog[f.id] = curEx(f.id, s).id; });

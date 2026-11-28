@@ -25,12 +25,12 @@ window.GraviteTuto = (function () {
 
     'superman': { m: 'Lombaires, fessiers, haut du dos', s: 'Ischios', why: 'Renforce toute la chaîne arrière du corps, sans aucun matériel.', err: ['Nuque cassée vers l’arrière', 'À-coups au lieu de tenir'] },
     'ytw': { m: 'Trapèzes moyens et inférieurs, deltoïdes arrière', s: 'Rhomboïdes', why: 'Muscle le haut du dos et protège les épaules, sans matériel.', err: ['Buste trop relevé', 'Mouvements rapides et bâclés'] },
-    'rowing-serviette': { m: 'Dorsaux, rhomboïdes, biceps', s: 'Avant-bras, gainage', why: 'Un vrai tirage horizontal avec seulement une porte et une serviette.', err: ['Bassin qui casse', 'Tirer avec les bras sans serrer les omoplates'] },
+    'tirage-sol': { m: 'Dorsaux, trapèzes, rhomboïdes', s: 'Lombaires, deltoïdes arrière', why: 'Le geste du tirage, à plat ventre et sans aucun matériel : il réveille tout le haut du dos.', err: ['Nuque cassée vers l’arrière', 'Bras qui retombent au sol entre les répétitions'] },
     'suspension': { m: 'Avant-bras (poigne), dorsaux, épaules', s: 'Gainage', why: 'Construit la poigne et habitue les épaules à la barre.', err: ['Balancement', 'Épaules relâchées vers les oreilles'] },
     'rowing-elastique': { m: 'Dorsaux, rhomboïdes, biceps', s: 'Deltoïdes arrière', why: 'L’élastique permet de tirer horizontalement n’importe où.', err: ['Élan avec le buste', 'Épaules qui remontent'] },
     'rowing-incline': { m: 'Dorsaux, rhomboïdes, biceps', s: 'Gainage', why: 'Version facile du rowing australien : la base du tirage.', err: ['Bassin qui tombe', 'Coudes trop écartés'] },
     'rowing-australien': { m: 'Dorsaux, rhomboïdes, biceps', s: 'Gainage, fessiers', why: 'Le tirage horizontal de référence, partenaire idéal des pompes.', err: ['Bassin qui tombe', 'Amplitude incomplète'] },
-    'rowing-serviette-uni': { m: 'Dorsaux, biceps, obliques', s: 'Avant-bras', why: 'Un bras à la fois : plus dur, et excellent pour le gainage.', err: ['Bassin qui casse', 'Buste qui tourne'] },
+    'back-widow': { m: 'Dorsaux, trapèzes, rhomboïdes', s: 'Deltoïdes arrière, gainage', why: 'Un tirage sans matériel, au sol : tu soulèves ton propre buste en poussant dans les coudes.', err: ['Fesses qui décollent du sol', 'Pousser avec la tête au lieu des coudes'] },
     'tirage-elastique': { m: 'Grand dorsal, biceps', s: 'Trapèzes inférieurs', why: 'Reproduit le geste des tractions avec un simple élastique.', err: ['Dos qui se cambre en arrière', 'Tirer avec les mains au lieu des coudes'] },
     'rowing-pieds': { m: 'Dorsaux, rhomboïdes, biceps', s: 'Fessiers, gainage', why: 'Pieds surélevés : tu tires une plus grande part de ton poids.', err: ['Bassin qui tombe', 'Tirer trop vite'] },
     'rowing-archer': { m: 'Dorsaux, biceps, un côté à la fois', s: 'Gainage', why: 'Charge un bras après l’autre et prépare aux tractions archer.', err: ['Bassin qui tombe', 'Bras tendu qui plie'] },
@@ -66,6 +66,7 @@ window.GraviteTuto = (function () {
     'montee-mur': { m: 'Épaules, triceps, gainage', s: 'Poignets', why: 'Apprend à monter en ATR en sécurité, face au mur.', err: ['Dos cambré en haut', 'Monter trop vite'] },
     'atr-mur': { m: 'Épaules, triceps, trapèzes', s: 'Gainage, poignets', why: 'Face au mur, tu apprends l’alignement parfait.', err: ['Dos cambré (banane)', 'Épaules qui s’affaissent'] },
     'pike-sureleve': { m: 'Épaules, triceps', s: 'Haut des pectoraux', why: 'Pieds surélevés : plus de poids sur les épaules, en route vers les pompes en ATR.', err: ['Hanches trop basses', 'Tête qui ne passe pas devant les mains'] },
+    'elbow-lever': { m: 'Épaules, avant-bras, gainage', s: 'Poignets, triceps', why: 'Une figure d’équilibre accessible : elle apprend à gainer tout le corps sur les mains, avant la planche.', err: ['Hanches qui tombent', 'Coudes qui glissent hors des hanches'] },
     'touchers-epaule': { m: 'Épaules, gainage, équilibre', s: 'Triceps', why: 'Apprend à transférer le poids d’une main à l’autre.', err: ['Dos cambré', 'Bassin qui tourne'] },
     'atr-tentatives': { m: 'Épaules, gainage, équilibre', s: 'Poignets', why: 'Le lancer de jambe contrôlé, étape avant l’ATR tenu.', err: ['Lancer trop fort et basculer', 'Bras qui plient'] },
     'atr-libre': { m: 'Épaules, triceps, gainage', s: 'Poignets, avant-bras', why: 'L’équilibre sur les mains, une figure phare du calisthenics.', err: ['Dos cambré (banane)', 'Regard trop loin devant'] },
@@ -387,6 +388,41 @@ window.GraviteTuto = (function () {
       fault: { poses: [mk('Y', 26), mk('T', 26), mk('W', 26)], seq: seq, seg: ['torso'] } };
   };
 
+  A.floorPull = function () {
+    var hip = [78, 86];
+    function mk(arm, lift, hd) {
+      var sh = add(hip, mul(u(-6 - lift), 26)), hand, eb = 'up';
+      if (arm === 'Y') hand = add(sh, mul(u(-14), 26));
+      else { hand = add(sh, [-3, -8]); eb = 'up'; }
+      return P({ hip: hip, sh: sh, hand: hand, foot: add(hip, mul(u(178), 33)), eb: eb, kb: 'down', hd: hd });
+    }
+    return { props: [{ t: 'floor' }], poses: [mk('Y', 2, 6), mk('W', 4, 6)], fault: { poses: [mk('Y', 2, -50), mk('W', 4, -55)], seg: ['head'] } };
+  };
+
+  A.backWidow = function () {
+    var hip = [76, 86], foot = [52, F];
+    function mk(lift, hipUp, hd) {
+      var h = add(hip, [0, -hipUp]), sh = add(h, mul(u(-2 - lift), 26));
+      return P({ hip: h, sh: sh, hand: [93, 74], foot: foot, eb: 'down', kb: 'up', hd: hd || 0 });
+    }
+    return {
+      props: [{ t: 'floor' }], poses: [mk(0, 0), mk(16, 0)], seq: [[0, 0.4, 0.9], [1, 0.8, 1.1]],
+      fault: { poses: [mk(0, 0), mk(10, 9)], seq: [[0, 0.4, 0.9], [1, 0.8, 1.1]], seg: ['torso', 'legs'] }
+    };
+  };
+
+  A.elbowLever = function () {
+    var H = [80, F];
+    function mk(hipY, footY, ta) {
+      var hip = [69, hipY], sh = add(hip, mul(u(ta), 26));
+      return P({ hip: hip, sh: sh, hand: H, hand2: [84, F], foot: [hipY > 76 ? 37 : 35.5, footY], foot2: [hipY > 76 ? 38 : 35.5, footY + 1.5], eb: 'left', eb2: 'left', kb: 'down', hd: -4 });
+    }
+    return {
+      props: [{ t: 'floor' }], hold: true, poses: [mk(73, 72, -2), mk(73.6, 73, -3)],
+      fault: { poses: [mk(80, 88, -14), mk(80.6, 88.5, -15)], seg: ['torso', 'legs'] }
+    };
+  };
+
   A.hangRaise = function (v) {
     var up = v === 'legs' ? [33, -1] : [17, 14];
     function mk(foot, kb, o) { o = o || {}; return hangBody(32.5, { foot: foot, kb: kb, lean: o.lean }); }
@@ -473,8 +509,8 @@ window.GraviteTuto = (function () {
     'pompes-mur': ['pushup', 'wall'], 'pompes-inclinees': ['pushup', 'incline'], 'pompes-genoux': ['pushup', 'knees'], 'pompes': ['pushup'],
     'dips-chaise': ['dipsChair'], 'pompes-diamant': ['pushup', 'diamond'], 'pompes-declinees': ['pushup', 'decline'], 'dips': ['dipsBars'],
     'pompes-archer': ['pushup', 'archer'], 'pompes-pseudo': ['pushup', 'pseudo'], 'pompes-un-bras': ['pushup', 'one'],
-    'superman': ['superman'], 'ytw': ['ytw'], 'rowing-serviette': ['rowTowel'], 'suspension': ['hang', 'hold'], 'rowing-elastique': ['rowBand'],
-    'rowing-incline': ['rowTable', 'knees'], 'rowing-australien': ['rowTable'], 'rowing-serviette-uni': ['rowTowel', 'one'],
+    'superman': ['superman'], 'ytw': ['ytw'], 'tirage-sol': ['floorPull'], 'suspension': ['hang', 'hold'], 'rowing-elastique': ['rowBand'],
+    'rowing-incline': ['rowTable', 'knees'], 'rowing-australien': ['rowTable'], 'back-widow': ['backWidow'],
     'tirage-elastique': ['pulldownBand'], 'rowing-pieds': ['rowTable', 'feetUp'], 'rowing-archer': ['rowTable', 'archer'],
     'tractions-scap': ['hang', 'scap'], 'tractions-negatives': ['hang', 'neg'], 'tractions-elastique': ['hang', 'band'],
     'chin-ups': ['hang', 'pull'], 'tractions': ['hang', 'pull'], 'tractions-archer': ['hang', 'archer'], 'tractions-explosives': ['hang', 'explosive'],
@@ -485,7 +521,7 @@ window.GraviteTuto = (function () {
     'genoux-suspendu': ['hangRaise', 'knees'], 'lsit-groupe': ['lsit', 'tuck'], 'jambes-suspendu': ['hangRaise', 'legs'], 'lsit': ['lsit'],
     'dragon-flag': ['dragon'],
     'pompes-pike': ['pike'], 'montee-mur': ['wallWalk'], 'atr-mur': ['handstand', 'wall'], 'pike-sureleve': ['pike', 'elevated'],
-    'touchers-epaule': ['handstand', 'taps'], 'atr-tentatives': ['kickUp'], 'atr-libre': ['handstand', 'free'], 'hspu': ['hspu']
+    'touchers-epaule': ['handstand', 'taps'], 'elbow-lever': ['elbowLever'], 'atr-tentatives': ['kickUp'], 'atr-libre': ['handstand', 'free'], 'hspu': ['hspu']
   };
   var cache = {};
   function spec(id) {
