@@ -7,7 +7,7 @@ Interface sombre et violette, boutons en verre liquide, et une progression par n
 
 - **Test de niveau** : objectif, matériel disponible, pompes, tractions (si tu as une barre), ATR, séances par semaine.
 - **Adapté à ton matériel** : barre de traction, table, chaise, barres à dips, élastiques… ou rien du tout.
-  Sans barre, le dos travaille avec superman, Y-T-W, rowing serviette à la porte ou rowings sous une table.
+  Sans barre, le dos travaille avec superman, Y-T-W, tirage au sol, back widow ou rowings sous une table.
 - **Programme hebdomadaire généré** : Full body, Haut du corps, Jambes & gainage, ATR… selon 2 à 6 séances par semaine.
 - **5 parcours de progression**, jusqu'à 19 niveaux selon le matériel :
   - Poussée : pompes contre un mur → pompes à un bras
