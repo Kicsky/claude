@@ -13,5 +13,5 @@ window.GRAVITE_CONFIG = {
   supabaseAnonKey: 'sb_publishable_Y2V4pEDgiMNpsuzb668ORw_655XZQ4K',
   /* Clé publique des notifications (VAPID), à créer avec outils/cles-notifications.html.
      La clé privée correspondante va uniquement dans les secrets GitHub. */
-  vapidPublicKey: ''
+  vapidPublicKey: 'BHy2tpdx33SYhpant-VsKwSd2W4TRy89rRT60zACvw88XoS1ULr40CMdtnmKKEr75Dq1RiJ2do1Am9SgV5xd25Q'
 };
