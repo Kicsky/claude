@@ -6,8 +6,12 @@
  *  - l'URL du projet (Project Settings → API → Project URL)
  *  - la clé « anon public » (Project Settings → API). Elle est publique par conception :
  *    ce sont les règles de sécurité de la base (supabase/schema.sql) qui protègent les données.
+ * Les rappels (notifications) utilisent en plus vapidPublicKey ci-dessous.
  */
 window.GRAVITE_CONFIG = {
   supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseAnonKey: '',
+  /* Clé publique des notifications (VAPID), à créer avec outils/cles-notifications.html.
+     La clé privée correspondante va uniquement dans les secrets GitHub. */
+  vapidPublicKey: ''
 };

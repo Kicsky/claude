@@ -79,11 +79,40 @@ Pour un site ouvert à tous :
 2. Clique sur le lien reçu par e-mail : tu reviens sur le site, connecté.
 3. Ouvre le site sur un autre appareil, **J'ai déjà un compte** : ta progression revient.
 
+## 6. Rappels de séance (notifications)
+
+Les rappels utilisent la même base Supabase (la table `push_subscriptions` est créée par
+[`supabase/schema.sql`](../supabase/schema.sql)) et un envoi automatique toutes les heures par GitHub Actions
+([`.github/workflows/rappels.yml`](../.github/workflows/rappels.yml)). Ils fonctionnent avec ou sans compte.
+
+1. Si tu as exécuté `supabase/schema.sql` avant l'ajout des rappels, exécute-le à nouveau (sans risque : il ne recrée rien d'existant).
+2. **Crée la paire de clés des notifications** : ouvre `https://<ton-site>/outils/cles-notifications.html`
+   (par exemple <https://kicsky.github.io/claude/outils/cles-notifications.html>) et touche « Créer une paire de clés ».
+   Les clés sont créées dans ton navigateur, rien n'est envoyé sur Internet.
+   - la **clé publique** va dans [`js/config.js`](../js/config.js), champ `vapidPublicKey` ;
+   - la **clé privée** va uniquement dans le secret GitHub de l'étape suivante. Ne l'envoie à personne.
+3. Sur GitHub : **Settings → Secrets and variables → Actions → New repository secret**, ajoute :
+   - `SUPABASE_SERVICE_ROLE_KEY` : Supabase → **Project Settings → API → service_role** (clé secrète, uniquement ici)
+   - `VAPID_PRIVATE_KEY` : la clé privée créée à l'étape 2
+   - facultatif : `VAPID_SUBJECT` : `mailto:` suivi de ton adresse de contact
+4. **Actions → Rappels de séance → Run workflow** pour un premier essai. Le journal affiche seulement des totaux.
+
+Côté utilisateurs : **Profil → Rappels de série**, choisir les jours et l'heure, puis « M'envoyer un essai ».
+
+- **iPhone** : iOS 16.4 ou plus récent, et uniquement depuis l'appli ajoutée à l'écran d'accueil (Safari → Partager → Sur l'écran d'accueil).
+- **Android, ordinateur** : fonctionne depuis le navigateur (Chrome, Edge, Firefox) ou l'appli installée.
+- Les rappels partent à l'heure choisie (avec parfois quelques minutes de retard côté GitHub), seulement les jours choisis,
+  et pas si la séance du jour est déjà faite.
+- Pour changer de paire de clés : recommence l'étape 2 et remplace la clé publique et le secret
+  (les personnes abonnées devront réactiver les rappels).
+
 ## Bon à savoir
 
 - **Mise en veille** : actuellement, sur l'offre gratuite, un projet Supabase sans aucune activité pendant 7 jours est mis en pause.
   Il se relance depuis le tableau de bord Supabase. Avec des utilisateurs réguliers, cela n'arrive pas.
 - **Suppression de compte** : le bouton *Supprimer mon compte* efface le compte et sa progression en ligne
   (fonction `delete_account` créée à l'étape 1).
+- **Envoi automatique** : GitHub suspend les tâches planifiées d'un dépôt public après 60 jours sans aucune modification.
+  Un e-mail de GitHub prévient avant ; il suffit alors de réactiver le workflow dans l'onglet Actions.
 - **Installation sur téléphone** : sur le site publié, « Ajouter à l'écran d'accueil » installe Calisthenics comme une application,
   utilisable hors ligne.
