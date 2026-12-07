@@ -98,7 +98,9 @@ async function main() {
     const hint = res.status === 401 || res.status === 403
       ? ' : vérifie que le secret SUPABASE_SERVICE_ROLE_KEY contient la clé secrète (service_role ou sb_secret_…), pas la clé publique.'
       : res.status === 404 ? ' : la table push_subscriptions est absente, exécute supabase/schema.sql.' : '';
-    throw new Error(`Lecture des abonnements impossible (HTTP ${res.status})${hint}`);
+    let detail = '';
+    try { const j = await res.json(); detail = ` [${j.code || ''} ${String(j.message || j.msg || j.error || '').slice(0, 160)}]`; } catch (e) { /* pas de détail */ }
+    throw new Error(`Lecture des abonnements impossible (HTTP ${res.status})${detail}${hint}`);
   }
   const rows = await res.json();
   const now = new Date();
