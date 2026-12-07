@@ -1376,7 +1376,7 @@
           window.GravitePush.enable(rp, remCtx()).then(function () {
             S.profile.rem = { on: true, days: rp.days, hour: rp.hour };
             save(); render(); toast('Rappels activés');
-            coachSay({ t: 'Je te ferai signe les jours de séance !', m: 'happy', a: 'hop' }, true);
+            coachSay({ t: 'Je veille sur ta série !', m: 'happy', a: 'hop' }, true);
           }, function (x) { toast(x.message); render(); });
         } else {
           S.profile.rem = Object.assign({}, S.profile.rem, { on: false });
@@ -2517,7 +2517,15 @@
   /* Ce que le serveur sait pour personnaliser le rappel (aucune donnée personnelle). */
   function remCtx() {
     var s = S, last = s.history[s.history.length - 1];
-    return { next: D.TEMPLATES[nextTpl(s)].name, goal: s.profile.days, weekDone: sessionsInWeek(weekStart(new Date()), s).length, streak: streakWeeks(s), last: last ? dayKey(new Date(last.at)) : null };
+    return { next: D.TEMPLATES[nextTpl(s)].name, goal: s.profile.days, weekDone: sessionsInWeek(weekStart(new Date()), s).length, streak: streakWeeks(s), lastStreak: lastStreak(s), last: last ? dayKey(new Date(last.at)) : null };
+  }
+  /* Longueur de la dernière série terminée (pour proposer de la relancer). */
+  function lastStreak(s) {
+    if (!s.history.length) return 0;
+    var goal = s.profile.days, first = weekStart(new Date(s.history[0].at)), w = addDays(weekStart(new Date()), -7), n = 0;
+    while (w >= first && sessionsInWeek(w, s).length < goal) w = addDays(w, -7);
+    while (w >= first && sessionsInWeek(w, s).length >= goal) { n++; w = addDays(w, -7); }
+    return n;
   }
   function scheduleRemSync() {
     clearTimeout(remT);
@@ -2530,16 +2538,16 @@
     var n = days.map(function (d) { return DAYS_LONG[d - 1]; });
     return n.length > 1 ? n.slice(0, -1).join(', ') + ' et ' + n[n.length - 1] : n[0];
   }
-  function remSummary(p) { return p.on ? 'Le ' + listDays(p.days) + ', à ' + p.hour + ' h' : 'Une notification les jours d’entraînement'; }
+  function remSummary(p) { return p.on ? 'Le ' + listDays(p.days) + ', à ' + p.hour + ' h' : 'Une notification pour garder ou reprendre ta série'; }
   function remCard() {
     if (!remOk()) return '';
-    var p = remPrefs(), P = window.GravitePush, html = '<div class="section-head"><h2>Rappels</h2></div><div class="card" id="rem-card" style="display:grid;gap:14px">';
+    var p = remPrefs(), P = window.GravitePush, html = '<div class="section-head"><h2>Rappels de série</h2></div><div class="card" id="rem-card" style="display:grid;gap:14px">';
     if (P.needsInstall()) {
       return html + '<div class="equip-tip"><span class="eq-ic">' + I.bell + '</span><div><b>Ajoute l’appli à ton écran d’accueil</b>' +
         '<p class="faint" style="font-size:13px">Sur iPhone, les rappels ne marchent que depuis l’appli installée : touche Partager, puis « Sur l’écran d’accueil », et ouvre l’appli depuis son icône.</p></div></div></div>';
     }
-    html += '<div class="toggle-row"><span class="t"><b>Me rappeler mes séances</b><span id="rem-sum">' + remSummary(p) + '</span></span>' +
-      '<button class="switch" type="button" role="switch" aria-label="Me rappeler mes séances" aria-checked="' + p.on + '" data-act="rem-toggle"></button></div>';
+    html += '<div class="toggle-row"><span class="t"><b>Me rappeler ma série</b><span id="rem-sum">' + remSummary(p) + '</span></span>' +
+      '<button class="switch" type="button" role="switch" aria-label="Me rappeler ma série" aria-checked="' + p.on + '" data-act="rem-toggle"></button></div>';
     if (P.permission() === 'denied') html += '<p class="form-err">Les notifications sont bloquées pour ce site. Autorise-les dans les réglages du navigateur.</p>';
     if (p.on) {
       var hours = '';

@@ -97,7 +97,7 @@ Les rappels utilisent la même base Supabase (la table `push_subscriptions` est 
    - facultatif : `VAPID_SUBJECT` : `mailto:` suivi de ton adresse de contact
 4. **Actions → Rappels de séance → Run workflow** pour un premier essai. Le journal affiche seulement des totaux.
 
-Côté utilisateurs : **Profil → Rappels**, choisir les jours et l'heure, puis « M'envoyer un essai ».
+Côté utilisateurs : **Profil → Rappels de série**, choisir les jours et l'heure, puis « M'envoyer un essai ».
 
 - **iPhone** : iOS 16.4 ou plus récent, et uniquement depuis l'appli ajoutée à l'écran d'accueil (Safari → Partager → Sur l'écran d'accueil).
 - **Android, ordinateur** : fonctionne depuis le navigateur (Chrome, Edge, Firefox) ou l'appli installée.

@@ -35,8 +35,9 @@ Interface sombre et violette, boutons en verre liquide, et une progression par n
   et sauvegarde automatique de la progression pour la retrouver sur tous ses appareils. Voir la mise en ligne ci-dessous.
 - **Défis de la semaine** : 3 défis chaque lundi, calés sur ton programme (répétitions d'une famille, secondes de gainage
   ou d'ATR, séries réussies, semaine complète, les 5 familles). +100 XP par défi, +150 XP si les 3 sont relevés, 4 badges.
-- **Rappels de séance** (notifications) : jours et heure au choix, messages selon ta progression
-  (« Ta série est en jeu ! »), pas de rappel si la séance du jour est faite. Envoi toutes les heures par GitHub Actions.
+- **Rappels de série** (notifications) : jours et heure au choix ; messages pour garder ou reprendre ta série
+  (« Ta série est en jeu ! », « On relance ta série ? »), pas de rappel si la séance du jour est faite.
+  Envoi toutes les heures par GitHub Actions (configuration : docs/MISE-EN-LIGNE.md, section 6).
 - **Accessibilité** : texte plus grand, contraste renforcé, animations réduites, lecture à voix haute du coach et des consignes,
   navigation complète au clavier (Échap ferme les fenêtres), libellés pour les lecteurs d'écran.
 - Sauvegarde automatique sur l'appareil, export / import de la progression.

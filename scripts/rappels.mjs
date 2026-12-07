@@ -43,26 +43,29 @@ export function isDue(row, now) {
 /* Texte du rappel, selon où en est la personne. */
 export function message(row, p) {
   const ctx = row.ctx || {};
+  const streak = Number(ctx.streak) || 0, lost = Number(ctx.lastStreak) || 0;
   const left = Math.max(0, (Number(ctx.goal) || 0) - (Number(ctx.weekDone) || 0));
+  const daysLeft = 8 - p.weekday; // jours restants dans la semaine, aujourd'hui compris
   const since = ctx.last ? Math.round((Date.parse(p.date) - Date.parse(ctx.last)) / DAY) : null;
-  const next = ctx.next ? String(ctx.next).slice(0, 40) : 'Ta séance';
-  if (ctx.streak >= 2 && left > 0 && p.weekday >= 5) {
-    return { title: 'Ta série est en jeu !', body: `${ctx.streak} semaines d’affilée : encore ${left} séance${left > 1 ? 's' : ''} cette semaine pour la garder.` };
+  const s = (n) => (n > 1 ? 's' : '');
+  // 1. Série en cours mais en danger cette semaine
+  if (streak >= 1 && left > 0 && (p.weekday >= 5 || left >= daysLeft - 1)) {
+    return { title: 'Ta série est en jeu !', body: `${streak} semaine${s(streak)} d’affilée : encore ${left} séance${s(left)} avant dimanche pour la garder.` };
   }
-  if (since !== null && since >= 7) {
-    return { title: 'Tu me manques !', body: 'On reprend en douceur ? Une séance courte, c’est déjà gagné.' };
+  // 2. Série cassée : on la relance
+  if (streak === 0 && lost >= 1) {
+    return { title: 'On relance ta série ?', body: `Ta série s’est arrêtée à ${lost} semaine${s(lost)}. Une séance aujourd’hui, et c’est reparti !` };
   }
-  if (since === null) {
-    return { title: 'Ta première séance t’attend', body: `${next} : je te guide série par série.` };
+  // 3. Longue pause
+  if (since !== null && since >= 3) {
+    return { title: `${since} jours sans séance`, body: since >= 7 ? 'Tu me manques ! On reprend en douceur, une séance courte suffit.' : 'Reprends ta série aujourd’hui : une séance et c’est reparti.' };
   }
-  const pool = [
-    { title: 'C’est jour de séance !', body: `${next} t’attend. On y va ?` },
-    { title: 'Prêt à t’entraîner ?', body: `${next} au programme aujourd’hui.` },
-    { title: 'Ton coach t’attend', body: `Quelques séries de ${next.toLowerCase()} et c’est plié.` },
-    { title: 'On garde le rythme ?', body: `${next} : chaque séance te rapproche du prochain niveau.` }
-  ];
-  const seed = [...p.date].reduce((a, c) => a + c.charCodeAt(0), 0);
-  return pool[seed % pool.length];
+  // 4. Pas encore de série
+  if (since === null || streak === 0) {
+    return { title: 'Lance ta série !', body: `Tiens ${ctx.goal || 3} séances cette semaine pour démarrer ta première série.` };
+  }
+  // 5. Série en bonne voie
+  return { title: 'Garde ta série en vie', body: `${streak} semaine${s(streak)} d’affilée : ta séance du jour t’attend.` };
 }
 
 function fromConfig(name) {
