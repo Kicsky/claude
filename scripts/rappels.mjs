@@ -88,10 +88,18 @@ async function main() {
   const { default: webpush } = await import('web-push');
   webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:rappels@calisthenics.invalid', pub, priv);
   const api = `${url.replace(/\/$/, '')}/rest/v1/push_subscriptions`;
-  const headers = { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
+  // Anciennes clés (JWT « eyJ… ») : en-tête apikey + Authorization. Nouvelles clés « sb_secret_… » :
+  // seulement l'en-tête apikey (Supabase refuse une clé non JWT dans Authorization).
+  const headers = { apikey: key, 'Content-Type': 'application/json' };
+  if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`;
 
   const res = await fetch(`${api}?select=endpoint,subscription,days,hour,tz,ctx,last_sent_on`, { headers });
-  if (!res.ok) throw new Error(`Lecture des abonnements impossible (HTTP ${res.status})`);
+  if (!res.ok) {
+    const hint = res.status === 401 || res.status === 403
+      ? ' : vérifie que le secret SUPABASE_SERVICE_ROLE_KEY contient la clé secrète (service_role ou sb_secret_…), pas la clé publique.'
+      : res.status === 404 ? ' : la table push_subscriptions est absente, exécute supabase/schema.sql.' : '';
+    throw new Error(`Lecture des abonnements impossible (HTTP ${res.status})${hint}`);
+  }
   const rows = await res.json();
   const now = new Date();
   let sent = 0, gone = 0, failed = 0;
