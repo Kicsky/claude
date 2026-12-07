@@ -96,3 +96,12 @@ revoke all on function public.save_push(jsonb, smallint[], smallint, text, jsonb
 grant execute on function public.save_push(jsonb, smallint[], smallint, text, jsonb) to anon, authenticated;
 revoke all on function public.delete_push(text) from public;
 grant execute on function public.delete_push(text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Droits d'accès aux tables. Les projets Supabase récents ne les accordent plus
+-- toujours automatiquement : sans eux, la base répond « permission denied ».
+-- Les règles de sécurité ci-dessus (RLS) continuent de limiter chaque personne
+-- à ses propres données.
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on public.progress to authenticated, service_role;
+grant select, insert, update, delete on public.push_subscriptions to service_role;
