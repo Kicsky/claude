@@ -2242,12 +2242,7 @@
       var lHas = L.onboarded && L.totals.sessions > 0, rHas = !!(r && r.onboarded && r.totals.sessions > 0);
       if (!r || !r.onboarded) {
         if (L.onboarded) window.GraviteCloud.queueSave(L, true);
-        else if (interactive && !OB.active) {
-          // Compte encore vide sur un appareil neuf : on passe directement au questionnaire.
-          OB = newOB({ active: true, screen: 'q', qi: 0 });
-          if (!PL) { render(); window.scrollTo(0, 0); }
-          toast('Connecté ! Crée ton programme : il sera sauvegardé sur ton compte.');
-        }
+        else if (!demo && !PL) quickStart();
         return;
       }
       if (!L.onboarded) return adoptCloud(r);
@@ -2257,6 +2252,16 @@
       if (lHas && !rHas) return window.GraviteCloud.queueSave(L, true);
       if ((r.updatedAt || 0) > (L.updatedAt || 0)) adoptCloud(r); else window.GraviteCloud.queueSave(L, true);
     }).catch(function (x) { toast(x.message); });
+  }
+  // Compte encore vide sur un appareil neuf : programme débutant sans matériel,
+  // puis accès direct à l'appli. Le test de niveau reste disponible dans Profil.
+  function quickStart() {
+    OB = newOB({ name: (S.profile && S.profile.name) || '', goal: 'forme', push: '0', atr: 'never', days: 3 });
+    applyOnboarding();
+    OB = newOB(); view = 'accueil';
+    render(); window.scrollTo(0, 0);
+    toast('Connecté ! Programme débutant prêt. Ajuste-le dans Profil → Refaire le test de niveau.');
+    if (!S.profile.tourDone) setTimeout(startTour, 1200);
   }
   function adoptCloud(r) {
     r.onboarded = true;
@@ -2279,7 +2284,7 @@
       if (event === 'STATUS') { var el = $('#acc-status'); if (el) el.textContent = savedLabel(); return; }
       if (event === 'PASSWORD_RECOVERY') accountSheet('newpw');
       var uid = user ? user.id : null;
-      if (uid && uid !== cloudUid) { cloudUid = uid; cloudPull(event === 'SIGNED_IN'); }
+      if (uid && (uid !== cloudUid || !REAL.onboarded)) { cloudUid = uid; cloudPull(event === 'SIGNED_IN'); }
       else if (!uid) cloudUid = null;
       if (!PL && !TOUR && (view === 'profil' || !S.onboarded)) render();
     });
