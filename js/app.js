@@ -1152,7 +1152,9 @@
         '<div class="feature"><span class="ic">' + I.trophy + '</span><div><b>Ta progression sous les yeux</b><span>Paliers débloqués, semaines tenues, records et badges.</span></div></div></div>' +
         '<div style="display:grid;gap:10px"><button class="btn primary lg block" type="button" data-act="ob-next">Créer mon programme</button>' +
         '<button class="btn block ghost" type="button" data-act="demo-start">Voir un exemple</button>' +
-        (cloudOn() ? '<button class="link-btn" type="button" data-act="acc-open" data-v="login">J’ai déjà un compte : me connecter</button>' : '') + '</div></section>';
+        (cloudOn() ? (cloudUser()
+          ? '<p class="faint" style="font-size:13px;text-align:center">Connecté avec <b class="acc-email">' + esc(cloudUser().email || 'ton compte') + '</b> : crée ton programme pour commencer.</p>'
+          : '<button class="link-btn" type="button" data-act="acc-open" data-v="login">J’ai déjà un compte : me connecter</button>') : '') + '</div></section>';
       return html;
     }
     if (OB.screen === 'ready') {
@@ -2238,7 +2240,16 @@
     window.GraviteCloud.load().then(function (data) {
       var r = data ? normalize(data) : null, L = REAL;
       var lHas = L.onboarded && L.totals.sessions > 0, rHas = !!(r && r.onboarded && r.totals.sessions > 0);
-      if (!r || !r.onboarded) { if (L.onboarded) window.GraviteCloud.queueSave(L, true); return; }
+      if (!r || !r.onboarded) {
+        if (L.onboarded) window.GraviteCloud.queueSave(L, true);
+        else if (interactive && !OB.active) {
+          // Compte encore vide sur un appareil neuf : on passe directement au questionnaire.
+          OB = newOB({ active: true, screen: 'q', qi: 0 });
+          if (!PL) { render(); window.scrollTo(0, 0); }
+          toast('Connecté ! Crée ton programme : il sera sauvegardé sur ton compte.');
+        }
+        return;
+      }
       if (!L.onboarded) return adoptCloud(r);
       if ((r.updatedAt || 0) === (L.updatedAt || 0)) return;
       if (lHas && rHas && interactive) return conflictSheet(r);
